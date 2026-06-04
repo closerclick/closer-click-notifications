@@ -1,6 +1,6 @@
 {
   "name": "@closerclick/closer-click-notifications",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Notificaciones compartidas del ecosistema Closer Click: controlador data-agnostic (permiso del navegador + preferencias por categoría con scope por app + disparo) y el Web Component <closer-click-notifications> (panel de ajustes). Incluye helper de Web Push ligado al vault + proxy. Autohosteado, Shadow DOM, sin JS de terceros ni cookies.",
   "type": "module",
   "main": "src/index.js",

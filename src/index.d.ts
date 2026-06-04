@@ -76,8 +76,19 @@ export interface VaultPushProviderConfig {
   storageKey?: string
 }
 
+/** Provider de Web Push concreto (todos los miembros son funciones llamables). */
+export interface VaultPushProvider {
+  supported(): boolean
+  isEnabled(): boolean
+  busy(): boolean
+  error(): string
+  enable(): Promise<boolean>
+  disable(): Promise<boolean>
+  ensureSubscribed(): Promise<void>
+}
+
 /** Provider de Web Push ligado al vault + proxy del ecosistema. */
-export function createVaultPushProvider(cfg: VaultPushProviderConfig): Required<Pick<PushProvider, 'supported' | 'isEnabled' | 'busy' | 'error' | 'enable' | 'disable' | 'ensureSubscribed'>>
+export function createVaultPushProvider(cfg: VaultPushProviderConfig): VaultPushProvider
 
 export class CloserClickNotifications extends HTMLElement {
   controller: NotificationsController | null
